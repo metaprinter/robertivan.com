@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rob Ivan — IT Project Manager, Builder & Ultra</title>
+  <meta name="description" content="Personal site of Rob Ivan. Strategic IT Project Manager at Princeton University, open-source developer, Bitcoin home-mining tinkerer, and endurance runner.">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --tag-bg: #f4f4f5;
+      --radius: 10px;
+      --max-w: 820px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #09090b;
+        --surface: #18181b;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --border: #27272a;
+        --accent: #f97316;
+        --accent-hover: #fb923c;
+        --tag-bg: #27272a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      max-width: 620px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--text);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3.25rem;
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    section p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: var(--tag-bg);
+      color: var(--muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Simple List (Races / Guides / Archive) */
+    .list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .list-meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 2rem 1.25rem 3rem;
+      }
+      header h1 {
+        font-size: 1.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Rob Ivan</h1>
+      <p class="subtitle">
+        IT Project Manager at Princeton University. Building open-source tools, tinkering with home Bitcoin mining hardware, making dumb projects, and running very long distances.
+      </p>
+      <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#projects">Open Source</a>
+        <a href="#mining">Bitcoin Mining</a>
+        <a href="#fun-stuff">Builds &amp; Archive</a>
+        <a href="#ultra">Ultra</a>
+        <a href="https://github.com/metaprinter" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="work">
+        <h2>Work</h2>
+        <p>
+          Since 2019, I have served as a Project Manager for Strategic IT Initiatives in the Project &amp; Technology Consulting Office at Princeton University, leading cross-functional technology deployments, vendor evaluations, and operational rollouts.
+        </p>
+        <p>
+          Outside the day job, I co-run <a href="https://www.ebay.com/str/superluckykat" target="_blank" rel="noopener">SuperLuckyKat</a> with my kids, sourcing, grading, and listing vintage One Piece, Pokemon, modern TCG singles, and anime collectibles.
+        </p>
+      </section>
+
+      <section id="projects">
+        <h2>Open-Source Projects</h2>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <h3><a href="https://github.com/metaprinter/AxeOS-Swarm-Plus" target="_blank" rel="noopener">AxeOS Swarm+</a></h3>
+              <p>Read-only JavaScript bookmarklet, Python bridge, and Swift companion app adding live J/TH efficiency, thermal headroom, energy cost tracking, and solo block odds to AxeOS Swarm dashboards.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Python</span>
+              <span class="tag">Swift</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3><a href="https://github.com/metaprinter/Bitaxe-Gamma-Hex-Benchmark-Tool" target="_blank" rel="noopener">Bitaxe Gamma Hex Benchmark</a></h3>
+              <p>Automated Python voltage and frequency tuner designed for 12V 6-chip Bitaxe Gamma Hex miners to dial in optimal efficiency and thermal ceilings.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">ASIC Tuning</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3><a href="https://metaprinter.github.io/trubbish-bin/" target="_blank" rel="noopener">Trubbish Bin</a></h3>
+              <p>Static web tracker for 1999–2002 Bandai One Piece Carddass Hyper Battle sets, tracking completion percentages, gold stamps, and parallel holos.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">HTML/CSS/JS</span>
+              <span class="tag">GitHub Pages</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3><a href="https://github.com/metaprinter/Rory-Calhoun" target="_blank" rel="noopener">Rory Calhoun</a></h3>
+              <p>Lightweight SwiftUI macOS menu bar stand-reminder app featuring custom icons and classic Mr. Burns quotes.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">macOS</span>
+              <span class="tag">SwiftUI</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="mining">
+        <h2>Home Bitcoin Mining &amp; Circuit Repair</h2>
+        <p>
+          I operate a 13-miner (~70 TH/s) home solo-mining fleet pointed at AtlasPool.io spanning modified Bitaxe Gamma units, liquid-cooled Gamma Hex and NerdQaxe+, NerdQaxe++ boards, Canaan Avalon Nano 3S miners, and a Hammer Miner Thor P2. I also do circuit repair and board reflow work. I design custom 3D-printed sleds and ducts in OpenSCAD and serve as a community moderator for AtlasPool's Discord community.
+        </p>
+        <ul class="list">
+          <li>
+            <a href="https://atlaspool.io/nano3s-repaste-guide.html" target="_blank" rel="noopener">Canaan Avalon Nano 3S Repaste Guide</a>
+            <span class="list-meta">atlaspool.io • Hardware Maintenance</span>
+          </li>
+          <li>
+            <span>Board-Level ASIC Diagnostics &amp; VRM Reflow</span>
+            <span class="list-meta">Hot-air rework • CSD95472Q5MC</span>
+          </li>
+          <li>
+            <span>Custom 12-Miner Push-Pull Enclosure</span>
+            <span class="list-meta">OpenSCAD • Noctua NF-A14x25</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="fun-stuff">
+        <h2>Fun Projects &amp; Archive</h2>
+        <p>
+          A home for the weird hardware builds, old web experiments, and writing I refuse to let rot on dead servers.
+        </p>
+        <ul class="list">
+          <li>
+            <a href="builds/power-wheels.html">Modified Power Wheels</a>
+            <span class="list-meta">Build Log &amp; Photos (Coming soon)</span>
+          </li>
+          <li>
+            <a href="builds/makey-makey-operation.html">Makey Makey Operation Game</a>
+            <span class="list-meta">Interactive Build &amp; Photos (Coming soon)</span>
+          </li>
+          <li>
+            <a href="WorldCuphtml5.html">World Cup HTML5</a>
+            <span class="list-meta">Preserved &amp; Updated Interactive Page</span>
+          </li>
+          <li>
+            <a href="docs/Robert_Ivan_MAthesis_2008NYU.pdf" target="_blank" rel="noopener">MA Thesis — NYU (2008)</a>
+            <span class="list-meta">PDF Archive</span>
+          </li>
+          <li>
+            <a href="https://web.archive.org/web/20180831023442/https://roundvalleyfishing.com/" target="_blank" rel="noopener">Round Valley Fishing Blog</a>
+            <span class="list-meta">Wayback Machine Archive (2018)</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="ultra">
+        <h2>Ultra</h2>
+        <p>
+          Endurance running, long days in the woods, and the occasional bad idea that takes multiple days to finish.
+        </p>
+        <ul class="list">
+          <li>
+            <span>Cocodona 250</span>
+            <span class="list-meta">Finisher</span>
+          </li>
+          <li>
+            <span>Length of New Jersey</span>
+            <span class="list-meta">FKT</span>
+          </li>
+          <li>
+            <a href="https://www.endurance-data.com/en/result/884/846-robert-ivan/" target="_blank" rel="noopener">Ironman Triathlons</a>
+            <span class="list-meta">Multiple Finishes &bull; Results</span>
+          </li>
+          <li>
+            <a href="https://ultrasignup.com/results_participant.aspx?fname=Robert&amp;lname=Ivan" target="_blank" rel="noopener">UltraSignup Profile</a>
+            <span class="list-meta">Clogging it up with Finishes &amp; DNFs</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Rob Ivan &middot; Earth</span>
+      <span>Built with plain HTML &amp; CSS</span>
+    </footer>
+  </div>
+
+</body>
+</html>
