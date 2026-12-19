@@ -19,7 +19,6 @@
       --border: #e4e4e7;
       --win: #2563eb;
       --loss: #dc2626;
-      --note: #16a34a;
       --accent: #ea580c;
       --radius: 10px;
     }
@@ -33,7 +32,6 @@
         --border: #27272a;
         --win: #3b82f6;
         --loss: #ef4444;
-        --note: #22c55e;
         --accent: #f97316;
       }
     }
@@ -121,7 +119,6 @@
 
     .dot.win { background: var(--win); }
     .dot.loss { background: var(--loss); }
-    .dot.note { background: var(--note); }
 
     button.reset-btn {
       background: var(--surface);
@@ -202,6 +199,11 @@
       position: relative;
       width: 100%;
       height: 260px;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+        url('images/field.jpg') center center / cover no-repeat;
+      border-radius: 6px;
+      overflow: hidden;
     }
 
     canvas {
@@ -216,6 +218,7 @@
       gap: 1px;
       position: relative;
       z-index: 2;
+      margin-top: 2px;
     }
 
     .year-btn {
@@ -329,7 +332,6 @@
       <div class="legend-items">
         <span><span class="dot win"></span>Champion</span>
         <span><span class="dot loss"></span>Runner-up / Cancelled</span>
-        <span><span class="dot note"></span>Historical Note</span>
         <span>Hover or tap a flag or year to inspect.</span>
       </div>
       <button type="button" class="reset-btn" id="resetBtn">Show All</button>
@@ -383,7 +385,7 @@
 
       const TEAMS = [
         {
-          id: 'uruguay', name: 'Uruguay', flag: '🇺🇾',
+          id: 'uruguay', name: 'Uruguay', flag: '\u{1F1FA}\u{1F1FE}',
           wins: [1930, 1950], losses: [],
           notes: [
             { year: 1930, text: 'Uruguay hosted the inaugural World Cup after winning Olympic gold in 1928.' },
@@ -391,325 +393,4 @@
           ]
         },
         {
-          id: 'italy', name: 'Italy', flag: '🇮🇹',
-          wins: [1934, 1938, 1982, 2006], losses: [1970, 1994],
-          notes: [
-            { year: 1994, text: 'First World Cup final ever decided by a penalty shootout.' }
-          ]
-        },
-        {
-          id: 'westGermany', name: 'W. Germany', flag: '🇩🇪',
-          wins: [1954, 1974, 1990], losses: [1966, 1982, 1986],
-          notes: [
-            { year: 1954, text: 'Competed as the Federal Republic of Germany from 1950 to 1990.' }
-          ]
-        },
-        {
-          id: 'germany', name: 'Germany', flag: '🇩🇪',
-          wins: [2014], losses: [2002],
-          notes: [
-            { year: 2002, text: 'After reunification in 1990, the German team absorbed West and East Germany records.' }
-          ]
-        },
-        {
-          id: 'brazil', name: 'Brazil', flag: '🇧🇷',
-          wins: [1958, 1962, 1970, 1994, 2002], losses: [1950, 1998],
-          notes: [
-            { year: 1958, text: 'Pele scored twice at 17 years, 249 days old — the youngest player in a final.' }
-          ]
-        },
-        {
-          id: 'england', name: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
-          wins: [1966], losses: [],
-          notes: []
-        },
-        {
-          id: 'argentina', name: 'Argentina', flag: '🇦🇷',
-          wins: [1978, 1986, 2022], losses: [1930, 1990, 2014, 2026],
-          notes: [
-            { year: 2022, text: 'Beat France 3-3 (4-2 on penalties) in Lusail for their third title.' },
-            { year: 2026, text: 'Lost 1-0 after extra time to Spain at MetLife Stadium.' }
-          ]
-        },
-        {
-          id: 'france', name: 'France', flag: '🇫🇷',
-          wins: [1998, 2018], losses: [2006, 2022],
-          notes: [
-            { year: 2022, text: 'Kylian Mbappe scored a hat-trick in the final, falling to Argentina on penalties.' }
-          ]
-        },
-        {
-          id: 'czechoslovakia', name: 'Czechoslovakia', flag: '🇨🇿',
-          wins: [], losses: [1934, 1962],
-          notes: [
-            { year: 1934, text: 'Represented Czechoslovakia until its dissolution into Czech Republic and Slovakia in 1993.' }
-          ]
-        },
-        {
-          id: 'hungary', name: 'Hungary', flag: '🇭🇺',
-          wins: [], losses: [1938, 1954],
-          notes: [
-            { year: 1954, text: 'The Mighty Magyars fell 3-2 to West Germany in the Miracle of Bern.' }
-          ]
-        },
-        {
-          id: 'sweden', name: 'Sweden', flag: '🇸🇪',
-          wins: [], losses: [1958],
-          notes: []
-        },
-        {
-          id: 'netherlands', name: 'Netherlands', flag: '🇳🇱',
-          wins: [], losses: [1974, 1978, 2010],
-          notes: [
-            { year: 1974, text: 'Famous for pioneering Total Football under Johan Cruyff.' }
-          ]
-        },
-        {
-          id: 'spain', name: 'Spain', flag: '🇪🇸',
-          wins: [2010, 2026], losses: [],
-          notes: [
-            { year: 2026, text: 'Beat Argentina 1-0 (a.e.t.) at MetLife Stadium — first nation to hold both titles simultaneously.' }
-          ]
-        },
-        {
-          id: 'croatia', name: 'Croatia', flag: '🇭🇷',
-          wins: [], losses: [2018],
-          notes: []
-        },
-        {
-          id: 'fifa', name: 'WWII', flag: '🏳️',
-          wins: [], losses: [1942, 1946],
-          notes: [
-            { year: 1942, text: 'Tournament cancelled due to World War II.' },
-            { year: 1946, text: 'Tournament cancelled due to World War II.' }
-          ]
-        }
-      ];
-
-      const years = [];
-      for (let y = START_YEAR; y <= END_YEAR; y += 4) years.push(y);
-
-      const teamsRow = document.getElementById('teamsRow');
-      const yearsRow = document.getElementById('yearsRow');
-      const canvas = document.getElementById('timelineCanvas');
-      const ctx = canvas.getContext('2d');
-      const infoPanel = document.getElementById('infoPanel');
-      const resetBtn = document.getElementById('resetBtn');
-
-      const teamEls = new Map();
-      const yearEls = new Map();
-      let activeSelection = null;
-
-      TEAMS.forEach(team => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'team-btn';
-        btn.innerHTML = `<span class="flag" aria-hidden="true">${team.flag}</span><span class="team-label">${team.name}</span>`;
-        btn.addEventListener('mouseenter', () => selectTeam(team.id));
-        btn.addEventListener('click', () => selectTeam(team.id));
-        teamsRow.appendChild(btn);
-        teamEls.set(team.id, btn);
-      });
-
-      years.forEach(year => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'year-btn';
-        btn.textContent = year;
-        btn.addEventListener('mouseenter', () => selectYear(year));
-        btn.addEventListener('click', () => selectYear(year));
-        yearsRow.appendChild(btn);
-        yearEls.set(year, btn);
-      });
-
-      resetBtn.addEventListener('click', () => {
-        activeSelection = null;
-        renderAll();
-      });
-
-      function getCSSVar(name) {
-        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-      }
-
-      function resizeCanvas() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function clearHighlights() {
-        teamEls.forEach(el => el.classList.remove('selected', 'dimmed'));
-        yearEls.forEach(el => el.classList.remove('selected', 'win', 'loss'));
-      }
-
-      function drawRibbon(teamEl, yearEl, color, alpha = 0.22) {
-        if (!teamEl || !yearEl) return;
-        const cRect = canvas.getBoundingClientRect();
-        const tRect = teamEl.getBoundingClientRect();
-        const yRect = yearEl.getBoundingClientRect();
-        const l1 = tRect.left - cRect.left;
-        const r1 = tRect.right - cRect.left;
-        const l2 = yRect.left - cRect.left;
-        const r2 = yRect.right - cRect.left;
-        const h = cRect.height;
-
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.moveTo(l1, 0);
-        ctx.lineTo(r1, 0);
-        ctx.lineTo(r2, h);
-        ctx.lineTo(l2, h);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function drawNoteLine(yearEl, color) {
-        if (!yearEl) return;
-        const cRect = canvas.getBoundingClientRect();
-        const yRect = yearEl.getBoundingClientRect();
-        const x = yRect.left - cRect.left + yRect.width / 2;
-        ctx.save();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, cRect.height);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function renderAll() {
-        resizeCanvas();
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        clearHighlights();
-
-        const winColor = getCSSVar('--win');
-        const lossColor = getCSSVar('--loss');
-
-        TEAMS.forEach(team => {
-          const tEl = teamEls.get(team.id);
-          team.wins.forEach(y => drawRibbon(tEl, yearEls.get(y), winColor, 0.16));
-          team.losses.forEach(y => drawRibbon(tEl, yearEls.get(y), lossColor, 0.14));
-        });
-
-        infoPanel.innerHTML = `
-          <h2>All World Cup Finals (${START_YEAR}&ndash;${END_YEAR})</h2>
-          <p>Showing every Men's FIFA World Cup Final connection. Hover or click any national team above, or any tournament year below, to isolate matchups and notes.</p>
-        `;
-      }
-
-      function selectTeam(teamId) {
-        activeSelection = { type: 'team', value: teamId };
-        resizeCanvas();
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        clearHighlights();
-
-        const winColor = getCSSVar('--win');
-        const lossColor = getCSSVar('--loss');
-        const noteColor = getCSSVar('--note');
-        const team = TEAMS.find(t => t.id === teamId);
-        const tEl = teamEls.get(teamId);
-
-        teamEls.forEach((el, id) => {
-          if (id === teamId) el.classList.add('selected');
-          else el.classList.add('dimmed');
-        });
-
-        team.wins.forEach(y => {
-          const yEl = yearEls.get(y);
-          if (yEl) {
-            yEl.classList.add('selected', 'win');
-            drawRibbon(tEl, yEl, winColor, 0.32);
-          }
-        });
-
-        team.losses.forEach(y => {
-          const yEl = yearEls.get(y);
-          if (yEl) {
-            yEl.classList.add('selected', 'loss');
-            drawRibbon(tEl, yEl, lossColor, 0.28);
-          }
-        });
-
-        team.notes.forEach(n => {
-          const yEl = yearEls.get(n.year);
-          if (yEl) drawNoteLine(yEl, noteColor);
-        });
-
-        const winText = team.wins.length ? team.wins.join(', ') : 'None';
-        const lossText = team.losses.length ? team.losses.join(', ') : 'None';
-        const notesHtml = team.notes.length
-          ? `<ul class="info-notes">${team.notes.map(n => `<li><strong>${n.year}:</strong> ${n.text}</li>`).join('')}</ul>`
-          : '';
-
-        infoPanel.innerHTML = `
-          <h2>${team.flag} ${team.name}</h2>
-          <p><strong>${team.id === 'fifa' ? 'Cancelled' : 'Wins'}:</strong> ${team.id === 'fifa' ? lossText : winText}
-          ${team.id === 'fifa' ? '' : ` &nbsp;&bull;&nbsp; <strong>Runner-up:</strong> ${lossText}`}</p>
-          ${notesHtml}
-        `;
-      }
-
-      function selectYear(year) {
-        activeSelection = { type: 'year', value: year };
-        resizeCanvas();
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        clearHighlights();
-
-        const winColor = getCSSVar('--win');
-        const lossColor = getCSSVar('--loss');
-        const yEl = yearEls.get(year);
-        if (yEl) yEl.classList.add('selected');
-
-        const winner = TEAMS.find(t => t.wins.includes(year));
-        const loser = TEAMS.find(t => t.losses.includes(year));
-
-        teamEls.forEach((el, id) => {
-          if ((winner && id === winner.id) || (loser && id === loser.id)) {
-            el.classList.add('selected');
-          } else {
-            el.classList.add('dimmed');
-          }
-        });
-
-        if (winner) drawRibbon(teamEls.get(winner.id), yEl, winColor, 0.34);
-        if (loser) drawRibbon(teamEls.get(loser.id), yEl, lossColor, 0.3);
-
-        const notes = [];
-        if (winner) winner.notes.filter(n => n.year === year).forEach(n => notes.push(n.text));
-        if (loser) loser.notes.filter(n => n.year === year).forEach(n => notes.push(n.text));
-        const notesHtml = notes.length
-          ? `<ul class="info-notes">${notes.map(t => `<li>${t}</li>`).join('')}</ul>`
-          : '';
-
-        if (winner && loser) {
-          infoPanel.innerHTML = `
-            <h2>${year} FIFA World Cup Final</h2>
-            <p><strong>Champion:</strong> ${winner.flag} ${winner.name} &nbsp;&bull;&nbsp; <strong>Runner-up:</strong> ${loser.flag} ${loser.name}</p>
-            ${notesHtml}
-          `;
-        } else if (loser && loser.id === 'fifa') {
-          infoPanel.innerHTML = `
-            <h2>${year} FIFA World Cup</h2>
-            <p>Not held due to World War II.</p>
-          `;
-        }
-      }
-
-      window.addEventListener('resize', () => {
-        if (!activeSelection) renderAll();
-        else if (activeSelection.type === 'team') selectTeam(activeSelection.value);
-        else selectYear(activeSelection.value);
-      });
-
-      renderAll();
-    });
-  </script>
-</body>
-</html>
+          id: 'italy', name: 'Italy', flag: '\u{1F1EE
