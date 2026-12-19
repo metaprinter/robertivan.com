@@ -1,1 +1,435 @@
-soon
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modified Power Wheels &mdash; Robert Ivan</title>
+  <meta name="description" content="Build log and photo archive for Robert Ivan's modified Power Wheels project.">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --tag-bg: #f4f4f5;
+      --radius: 10px;
+      --max-w: 820px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #09090b;
+        --surface: #18181b;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --border: #27272a;
+        --accent: #f97316;
+        --accent-hover: #fb923c;
+        --tag-bg: #27272a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 2.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    section h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 1rem;
+    }
+
+    section p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Spec List */
+    .specs {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      margin-top: 0.5rem;
+    }
+
+    .specs li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .spec-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .spec-value {
+      color: var(--muted);
+    }
+
+    /* Photo Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .photo-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: var(--tag-bg);
+    }
+
+    .photo-caption {
+      padding: 0.7rem 0.85rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.5rem;
+      z-index: 1000;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: min(92vw, 1080px);
+      max-height: 78vh;
+      border-radius: 8px;
+      object-fit: contain;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #e4e4e7;
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .lightbox-counter {
+      color: #a1a1aa;
+      font-size: 0.82rem;
+      margin-top: 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lb-btn {
+      position: fixed;
+      background: rgba(24, 24, 27, 0.75);
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.25rem;
+      line-height: 1;
+      padding: 0.6rem 0.85rem;
+      transition: background 0.15s ease;
+    }
+
+    .lb-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .lb-close {
+      top: 1.25rem;
+      right: 1.25rem;
+    }
+
+    .lb-prev {
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lb-next {
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 2rem 1.25rem 3rem;
+      }
+      header h1 {
+        font-size: 1.8rem;
+      }
+      .lb-prev, .lb-next {
+        top: auto;
+        bottom: 1.25rem;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <nav class="nav" aria-label="Breadcrumb">
+        <a href="/">&larr; Home (robertivan.com)</a>
+        <a href="/#fun-stuff">All Builds</a>
+      </nav>
+      <h1>Modified Power Wheels</h1>
+      <p class="subtitle">
+        Overvolting, rewiring, and generally ignoring every safety warning printed on a kids' ride-on toy.
+      </p>
+    </header>
+
+    <main>
+      <section id="overview">
+        <h2>The Build</h2>
+        <p>
+          Stock Power Wheels are built to crawl at a brisk walking pace on heavy, low-voltage lead-acid batteries. Naturally, that had to be fixed. This build log preserves the original photos and notes from tearing it down, upgrading the power and wiring, and dialing it in until it actually moved.
+        </p>
+        <ul class="specs">
+          <li>
+            <span class="spec-label">Platform</span>
+            <span class="spec-value">Power Wheels (update model here)</span>
+          </li>
+          <li>
+            <span class="spec-label">Power Upgrade</span>
+            <span class="spec-value">Overvolted battery &amp; upgraded wiring (update voltage/specs)</span>
+          </li>
+          <li>
+            <span class="spec-label">Controls &amp; Mods</span>
+            <span class="spec-value">Custom switches / throttle / traction mods (update details)</span>
+          </li>
+          <li>
+            <span class="spec-label">Status</span>
+            <span class="spec-value">Archived Build &bull; Restored from original photos</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="photos">
+        <h2>Build Photos</h2>
+        <p>Click any photo to view full size. Use arrow keys or the on-screen buttons to flip through.</p>
+        <div class="gallery" id="gallery"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Robert Ivan &middot; Earth</span>
+      <span><a href="/">robertivan.com</a></span>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">&larr;</button>
+    <img class="lightbox-img" id="lbImg" src="" alt="">
+    <div class="lightbox-caption" id="lbCaption"></div>
+    <div class="lightbox-counter" id="lbCounter"></div>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo">&rarr;</button>
+  </div>
+
+  <script>
+    function initGallery() {
+      // Upload your photos to images/power-wheels/ and update the filenames + captions below.
+      const PHOTOS = [
+        { src: '../images/power-wheels/01.jpg', caption: 'Starting point: stock chassis before teardown.' },
+        { src: '../images/power-wheels/02.jpg', caption: 'Stripping out the factory harness and battery tray.' },
+        { src: '../images/power-wheels/03.jpg', caption: 'Wiring up the upgraded power setup.' },
+        { src: '../images/power-wheels/04.jpg', caption: 'Finished build ready for a test run.' }
+      ];
+
+      const gallery = document.getElementById('gallery');
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCaption = document.getElementById('lbCaption');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbClose = document.getElementById('lbClose');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+
+      let currentIndex = 0;
+
+      PHOTOS.forEach((photo, index) => {
+        const card = document.createElement('figure');
+        card.className = 'photo-card';
+        card.tabIndex = 0;
+
+        const img = document.createElement('img');
+        img.className = 'photo-thumb';
+        img.src = photo.src;
+        img.alt = photo.caption;
+        img.loading = 'lazy';
+
+        const caption = document.createElement('figcaption');
+        caption.className = 'photo-caption';
+        caption.textContent = photo.caption;
+
+        card.appendChild(img);
+        card.appendChild(caption);
+
+        card.addEventListener('click', () => openLightbox(index));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(index);
+          }
+        });
+
+        gallery.appendChild(card);
+      });
+
+      function showPhoto(index) {
+        currentIndex = (index + PHOTOS.length) % PHOTOS.length;
+        const photo = PHOTOS[currentIndex];
+        lbImg.src = photo.src;
+        lbImg.alt = photo.caption;
+        lbCaption.textContent = photo.caption;
+        lbCounter.textContent = (currentIndex + 1) + ' / ' + PHOTOS.length;
+      }
+
+      function openLightbox(index) {
+        showPhoto(index);
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', () => showPhoto(currentIndex - 1));
+      lbNext.addEventListener('click', () => showPhoto(currentIndex + 1));
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+        if (e.key === 'ArrowRight') showPhoto(currentIndex + 1);
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initGallery);
+    } else {
+      initGallery();
+    }
+  </script>
+</body>
+</html>
