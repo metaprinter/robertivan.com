@@ -283,6 +283,13 @@
       font-size: 0.94rem;
     }
 
+    .score-line {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text) !important;
+      margin-bottom: 0.35rem;
+    }
+
     .info-notes {
       margin-top: 0.6rem;
       padding-left: 1.2rem;
@@ -360,7 +367,7 @@
 
     <section class="info-panel" id="infoPanel" aria-live="polite">
       <h2>All World Cup Finals (1930&ndash;2026)</h2>
-      <p>Showing every Men's FIFA World Cup Final connection. Hover or click any national team above, or any tournament year below, to isolate matchups and notes.</p>
+      <p>Showing every Men's FIFA World Cup Final connection. Hover or click any national team above, or any tournament year below, to isolate matchups, scores, and notes.</p>
     </section>
 
     <section class="about-grid">
@@ -394,6 +401,32 @@
       const START_YEAR = 1930;
       const END_YEAR = 2026;
       const cp = String.fromCodePoint;
+
+      const FINALS = {
+        1930: { score: '4-2' },
+        1934: { score: '2-1 (a.e.t.)' },
+        1938: { score: '4-2' },
+        1950: { score: '2-1' },
+        1954: { score: '3-2' },
+        1958: { score: '5-2' },
+        1962: { score: '3-1' },
+        1966: { score: '4-2 (a.e.t.)' },
+        1970: { score: '4-1' },
+        1974: { score: '2-1' },
+        1978: { score: '3-1 (a.e.t.)' },
+        1982: { score: '3-1' },
+        1986: { score: '3-2' },
+        1990: { score: '1-0' },
+        1994: { score: '0-0 (a.e.t., 3-2 pens)' },
+        1998: { score: '3-0' },
+        2002: { score: '2-0' },
+        2006: { score: '1-1 (a.e.t., 5-3 pens)' },
+        2010: { score: '1-0 (a.e.t.)' },
+        2014: { score: '1-0 (a.e.t.)' },
+        2018: { score: '4-2' },
+        2022: { score: '3-3 (a.e.t., 4-2 pens)' },
+        2026: { score: '1-0 (a.e.t.)' }
+      };
 
       const TEAMS = [
         {
@@ -582,6 +615,15 @@
         ctx.restore();
       }
 
+      function formatTeamResult(year, isWin) {
+        const opp = TEAMS.find(t => (isWin ? t.losses.includes(year) : t.wins.includes(year)));
+        const score = FINALS[year] ? FINALS[year].score : '';
+        if (opp && score) {
+          return `${year} (${score} vs ${opp.name})`;
+        }
+        return String(year);
+      }
+
       function renderAll() {
         resizeCanvas();
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -600,7 +642,7 @@
 
         infoPanel.innerHTML = `
           <h2>All World Cup Finals (${START_YEAR}&ndash;${END_YEAR})</h2>
-          <p>Showing every Men's FIFA World Cup Final connection. Hover or click any national team above, or any tournament year below, to isolate matchups and notes.</p>
+          <p>Showing every Men's FIFA World Cup Final connection. Hover or click any national team above, or any tournament year below, to isolate matchups, scores, and notes.</p>
         `;
       }
 
@@ -645,8 +687,8 @@
           }
         });
 
-        const winText = team.wins.length ? team.wins.join(', ') : 'None';
-        const lossText = team.losses.length ? team.losses.join(', ') : 'None';
+        const winText = team.wins.length ? team.wins.map(y => formatTeamResult(y, true)).join(', ') : 'None';
+        const lossText = team.losses.length ? team.losses.map(y => formatTeamResult(y, false)).join(', ') : 'None';
         const cancelledText = team.cancelled.length ? team.cancelled.join(', ') : 'None';
         const notesHtml = team.notes.length
           ? `<ul class="info-notes">${team.notes.map(n => `<li><strong>${n.year}:</strong> ${n.text}</li>`).join('')}</ul>`
@@ -661,7 +703,8 @@
         } else {
           infoPanel.innerHTML = `
             <h2>${team.flag} ${team.name}</h2>
-            <p><strong>Wins:</strong> ${winText} &nbsp;&bull;&nbsp; <strong>Runner-up:</strong> ${lossText}</p>
+            <p><strong>Wins:</strong> ${winText}</p>
+            <p><strong>Runner-up:</strong> ${lossText}</p>
             ${notesHtml}
           `;
         }
@@ -706,10 +749,13 @@
           ? `<ul class="info-notes">${notes.map(t => `<li>${t}</li>`).join('')}</ul>`
           : '';
 
+        const score = FINALS[year] ? FINALS[year].score : '';
+
         if (winner && loser) {
           infoPanel.innerHTML = `
             <h2>${year} FIFA World Cup Final</h2>
-            <p><strong>Champion:</strong> ${winner.flag} ${winner.name} &nbsp;&bull;&nbsp; <strong>Runner-up:</strong> ${loser.flag} ${loser.name}</p>
+            <p class="score-line">${winner.flag} ${winner.name} ${score} ${loser.flag} ${loser.name}</p>
+            <p><strong>Champion:</strong> ${winner.name} &nbsp;&bull;&nbsp; <strong>Runner-up:</strong> ${loser.name}</p>
             ${notesHtml}
           `;
         } else if (cancelledTeam) {
