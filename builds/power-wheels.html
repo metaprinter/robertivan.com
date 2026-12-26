@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>24V Yamaha Raptor Power Wheels &mdash; Robert Ivan</title>
-  <meta name="description" content="Frame-off restoration, custom camo paint, 24V motor conversion, and adjustable tie rod build log for a Power Wheels Yamaha Raptor.">
+  <meta name="description" content="Junk-day 12V Yamaha Raptor 700R Power Wheels restored frame-off with custom camo paint, 24V conversion, 750 motors, 12ga wiring, JB Weld frame bracing, and adjustable toe.">
   <style>
     :root {
       --bg: #fafafa;
@@ -133,6 +133,25 @@
 
     .spec-value {
       color: var(--muted);
+    }
+
+    /* Video Embed */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     /* Photo Gallery */
@@ -286,7 +305,7 @@
       </nav>
       <h1>24V Yamaha Raptor Power Wheels</h1>
       <p class="subtitle">
-        A complete frame-off restoration, custom camo paint job, 24V motor conversion, and adjustable front steering setup on a kids' 12V ride-on ATV.
+        A free junk-day 12V Yamaha Raptor 700R rebuilt from the frame up—custom camo paint, 24V conversion, 750 motors, 12ga wiring, and adjustable steering for about $100.
       </p>
     </header>
 
@@ -294,28 +313,39 @@
       <section id="overview">
         <h2>The Build</h2>
         <p>
-          What started as a sun-faded 12V Power Wheels Yamaha Raptor 700R with a dead battery turned into a full frame-off rebuild. I stripped the chassis down to bare plastic and hardware, laid down a custom woodland camo paint job, doubled the voltage to 24V with larger electric motors, and fabricated a custom adjustable front tie rod so the toe could actually be dialed in properly at the higher speed.
+          I picked up a free, non-working 12V Power Wheels Yamaha Raptor 700R on junk day. My kid had two simple requests: a camo paint job and for it &ldquo;to go fast.&rdquo;
+        </p>
+        <p>
+          In typical DIY OCD fashion, a quick battery swap snowballed into a complete frame-off restoration. I tore the whole thing apart, cleaned and painted the body, doubled the battery output from 12V to 24V, rewired the harness with 12ga wire, swapped the stock 550 motors for 750s, modified the steering linkage for adjustable toe, and braced the monocoque frame with JB Weld to stiffen it up. All in, it was a fun build that cost roughly $100 for spray paint, batteries, and motors.
         </p>
         <ul class="specs">
           <li>
             <span class="spec-label">Platform</span>
-            <span class="spec-value">Power Wheels 12V Yamaha Raptor 700R</span>
+            <span class="spec-value">Power Wheels 12V Yamaha Raptor 700R (junk-day rescue)</span>
           </li>
           <li>
             <span class="spec-label">Restoration</span>
-            <span class="spec-value">Complete frame-off teardown &amp; rebuild</span>
+            <span class="spec-value">Complete frame-off teardown, clean &amp; rebuild</span>
           </li>
           <li>
             <span class="spec-label">Finish</span>
-            <span class="spec-value">Custom woodland camo paint &amp; blacked-out wheels</span>
+            <span class="spec-value">Custom woodland camo spray paint &amp; blacked-out wheels</span>
           </li>
           <li>
-            <span class="spec-label">Power &amp; Drivetrain</span>
-            <span class="spec-value">24V conversion with upgraded, larger electric motors</span>
+            <span class="spec-label">Power &amp; Wiring</span>
+            <span class="spec-value">12V &rarr; 24V battery conversion, rewired with 12ga wire</span>
           </li>
           <li>
-            <span class="spec-label">Steering</span>
-            <span class="spec-value">Custom adjustable front tie rod for toe alignment</span>
+            <span class="spec-label">Motors</span>
+            <span class="spec-value">Upgraded from stock 550 motors to 750 motors</span>
+          </li>
+          <li>
+            <span class="spec-label">Steering &amp; Chassis</span>
+            <span class="spec-value">Custom adjustable tie rod (toe) &amp; JB Weld braced monocoque frame</span>
+          </li>
+          <li>
+            <span class="spec-label">Total Cost</span>
+            <span class="spec-value">~$100 (spray paint, batteries &amp; motors)</span>
           </li>
         </ul>
       </section>
@@ -324,6 +354,20 @@
         <h2>Build Photos</h2>
         <p>Click any photo to view full size. Use arrow keys or the on-screen buttons to flip through.</p>
         <div class="gallery" id="gallery"></div>
+      </section>
+
+      <section id="video">
+        <h2>In Action</h2>
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/2CqJZanBxUY"
+            title="24V Yamaha Raptor Power Wheels in action"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
       </section>
     </main>
 
@@ -346,12 +390,12 @@
   <script>
     function initGallery() {
       const PHOTOS = [
-        { src: '../images/power-wheels/01.jpg', caption: 'Starting point: sun-faded 12V Yamaha Raptor 700R on the garage floor before teardown.' },
-        { src: '../images/power-wheels/02.jpg', caption: 'Complete frame-off teardown — stripped down to the bare chassis on a milk crate.' },
+        { src: '../images/power-wheels/01.jpg', caption: 'Junk-day rescue: sun-faded, non-working 12V Yamaha Raptor 700R before teardown.' },
+        { src: '../images/power-wheels/02.jpg', caption: 'Complete frame-off teardown — stripped down to the bare monocoque chassis on a milk crate.' },
         { src: '../images/power-wheels/03.jpg', caption: 'Custom woodland camo paint job curing on the body shell.' },
-        { src: '../images/power-wheels/04.jpg', caption: 'Fluke 87 confirming the original 12V battery was toast at 10.05V — time for the 24V upgrade.' },
-        { src: '../images/power-wheels/05.jpg', caption: 'Fabricating the custom adjustable front tie rod with threaded rod and jam nut to set the toe.' },
-        { src: '../images/power-wheels/06.jpg', caption: 'Finished 24V camo Yamaha Raptor back together with blacked-out wheels and ready to rip.' }
+        { src: '../images/power-wheels/04.jpg', caption: 'Fluke 87 confirming the stock 12V battery was toast at 10.05V — time for 24V, 12ga wire, and 750 motors.' },
+        { src: '../images/power-wheels/05.jpg', caption: 'Modifying the front steering linkage with threaded rod and a jam nut to allow toe adjustment.' },
+        { src: '../images/power-wheels/06.jpg', caption: 'Finished 24V camo Yamaha Raptor back together and ready to go fast.' }
       ];
 
       const gallery = document.getElementById('gallery');
